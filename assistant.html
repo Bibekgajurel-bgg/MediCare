@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Symptom &amp; Care Guide - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="assistant">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="beds.html">Capacity</a></li><li><a href="appointments.html">Book</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+  <header class="page-hero"><div class="container"><div class="section-kicker">Offline symptom guide</div><h1>Describe symptoms. Find a care starting point.</h1><p>This self-built, rule-based guide matches symptom keywords to general next steps and doctors or hospitals in MediCare's sample directory. It does not diagnose or contact external AI services. For severe, sudden, or worsening symptoms, call 102.</p></div></header>
+  <main class="section">
+    <div class="container assistant-box">
+      <section class="card dashboard-card" aria-labelledby="symptomFormTitle">
+        <div class="section-kicker">Symptom checker</div>
+        <h2 id="symptomFormTitle">What symptoms are you experiencing?</h2>
+        <p>Include what you feel and when it started. Your entry is processed in this browser and is not sent to an AI service.</p>
+        <form id="symptomForm" class="hero-search" style="background:var(--surface-2);border-color:var(--line)">
+          <textarea id="symptomsInput" rows="4" maxlength="1500" required aria-label="Describe your symptoms" placeholder="For example: fever and body aches for two days"></textarea>
+          <button class="btn btn-primary" type="submit">Get guidance</button>
+        </form>
+      </section>
+      <section id="assistantResults" class="assistant-results" aria-live="polite" hidden></section>
+    </div>
+  </main>
+  <footer class="footer"><p><strong>MediCare</strong> - This guide is informational only, not medical advice. Call 102 for emergencies.</p></footer>
+</body>
+</html>

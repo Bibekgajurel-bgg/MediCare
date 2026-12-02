@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>MediCare - Intelligent Healthcare Navigation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="navigation-progress" id="navigationProgress" aria-hidden="true"></div>
+  <div class="loader" id="appLoader" aria-label="Loading MediCare">
+    <div class="loader-mark"><span>MC</span><i></i></div>
+    <p>MediCare</p>
+  </div>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hospitals.html">Hospitals</a></li>
+      <li><a href="doctors.html">Doctors</a></li>
+      <li><a href="appointments.html">Book</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+
+  <header class="hero immersive-hero">
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <span class="med-symbol symbol-1">+</span>
+      <span class="med-symbol symbol-2">Rx</span>
+      <span class="med-symbol symbol-3">+</span>
+      <span class="particle particle-1"></span>
+      <span class="particle particle-2"></span>
+      <span class="particle particle-3"></span>
+      <span class="particle particle-4"></span>
+    </div>
+    <div class="container hero-centered">
+      <div class="hero-copy fade-up" id="guestHero">
+        <div class="section-kicker">healthcare platform for everyone</div>
+        <h1>MediCare</h1>
+        <p class="hero-subtitle">Better care starts with reliable information.</p>
+        <p>Looking for nearby hospitals?</p>
+        <p>Sign in to save facilities, track local visit requests, and personalize your emergency preferences.</p>
+        <div class="hero-actions centered-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-auth-open="login">Login</button>
+          <button class="btn btn-outline btn-lg" type="button" data-auth-open="signup">Sign Up</button>
+        </div>
+      </div>
+      <div class="hero-copy fade-up logged-hero" id="loggedHero" hidden>
+        <div class="section-kicker">Personal care command center</div>
+        <h1 id="homeGreeting">Hello</h1>
+        <p class="hero-subtitle">How can we help you today?</p>
+        <div class="action-card-grid" id="homeActionCards"></div>
+      </div>
+      <form class="hero-search fade-up" id="heroSearch">
+        <label class="sr-only" for="heroSearchInput">Search hospitals, doctors, specialties, locations, or symptoms</label>
+        <input id="heroSearchInput" type="search" list="symptomSuggestions" autocomplete="off" placeholder="Search hospitals, doctors, or describe a symptom..." />
+        <datalist id="symptomSuggestions">
+          <option value="Chest pain"></option>
+          <option value="Headache"></option>
+          <option value="Cough"></option>
+          <option value="Fever"></option>
+          <option value="Breathing difficulty"></option>
+          <option value="Eye pain"></option>
+          <option value="Joint pain"></option>
+          <option value="Ear pain"></option>
+        </datalist>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div id="heroSearchResults" class="search-suggestions" aria-live="polite" hidden></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="stat-grid">
+          <div class="card stat-card"><div class="stat-value" data-count="15" data-directory-count="hospitals">0</div><div class="stat-label">Source-linked hospitals</div></div>
+          <div class="card stat-card"><div class="stat-value" data-count="11" data-directory-count="doctors">0</div><div class="stat-label">Source-linked clinicians</div></div>
+          <div class="card stat-card"><div class="stat-value" data-count="7" data-directory-count="provinces">0</div><div class="stat-label">Provinces represented</div></div>
+        </div>
+        <p class="meta" data-directory-coverage>This is a non-exhaustive starter sample, with hospitals represented in all seven provinces.</p>
+      </div>
+    </section>
+
+    <section class="section" id="disease-finder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Smart disease finder</div>
+            <h2>Choose a concern. MediCare matches care instantly.</h2>
+          </div>
+          <div class="inline-actions">
+            <a href="about.html#health-library" class="btn btn-outline">Read health guides</a>
+            <a href="hospitals.html" class="btn btn-outline">See all hospitals</a>
+          </div>
+        </div>
+        <div class="feature-grid" id="categoryGrid"></div>
+        <div id="diseaseResults" style="margin-top:2rem"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Hospital directory</div>
+            <h2>Start with verified facility information.</h2>
+          </div>
+          <a href="hospitals.html" class="btn btn-primary">Browse hospitals</a>
+        </div>
+        <div class="cards-grid" id="nearbyHome"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Featured doctors</div>
+            <h2>Meet clinicians listed by official sources.</h2>
+          </div>
+          <a href="doctors.html" class="btn btn-outline">View source-linked clinicians</a>
+        </div>
+        <div class="cards-grid" id="featuredDoctors"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Judge-ready workflow</div>
+            <h2>From symptom to appointment in one flow.</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-step"><span class="step-dot">1</span><div><h3>Describe symptoms</h3><p>The local symptom guide flags common urgent patterns and suggests a starting department.</p></div></div>
+          <div class="timeline-step"><span class="step-dot">2</span><div><h3>Compare facilities</h3><p>Review source-linked services and contact the facility directly about capacity or hours.</p></div></div>
+          <div class="timeline-step"><span class="step-dot">3</span><div><h3>Request a visit</h3><p>Save a local visit request; confirm appointments directly with the hospital.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Directory standards</div>
+            <h2>Information we do not invent.</h2>
+          </div>
+        </div>
+        <div class="cards-grid" id="testimonials"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>MediCare</strong> - Intelligent healthcare navigation prototype for Nepal.</p>
+    <p>For real medical emergencies, call 102 immediately.</p>
+  </footer>
+</body>
+</html>

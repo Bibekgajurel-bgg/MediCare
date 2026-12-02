@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Doctors - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="doctors">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="beds.html">Capacity</a></li><li><a href="assistant.html">Symptom Guide</a></li><li><a href="appointments.html">Book</a></li><li><a href="emergency.html" class="nav-emergency">Emergency</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker">Doctor directory</div>
+      <h1>Find clinicians and request a visit.</h1>
+      <p>Browse clinicians listed by official hospital or teaching-faculty sources. Schedules and fees are not published here.</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="filter-bar glass-panel">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search doctor, specialty, hospital..." />
+        <select id="specFilter" class="filter-select">
+          <option value="">All specialties</option><option>Cardiology</option><option>Neurology</option><option>Ophthalmology</option><option>Orthopedics</option><option>Pulmonology</option><option>ENT</option><option>Pediatrics</option><option>General Medicine</option><option>Hepatology</option>
+        </select>
+        <select id="hospitalFilter" class="filter-select"><option value="">All hospitals</option></select>
+      </div>
+      <p id="resultsInfo" class="meta"></p>
+      <div id="doctorsGrid" class="cards-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer"><p><strong>MediCare</strong> - Source-linked clinician directory. Confirm schedules with the facility.</p></footer>
+</body>
+</html>

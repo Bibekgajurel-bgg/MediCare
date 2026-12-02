@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Hospital Capacity Information - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="beds">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="beds.html">Capacity</a></li><li><a href="appointments.html">Book</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker">Capacity information</div>
+      <h1>Live bed availability is not published here.</h1>
+      <p>Bed, ICU, and ventilator counts change frequently. Contact a facility directly using its official source before travelling.</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card dashboard-card"><h2>No verified live capacity feed</h2><p>MediCare does not display sample counts or imply that a bed is available. The directory below links to facility information.</p></div>
+      <div class="filter-bar glass-panel" style="margin-top:1rem">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search hospital or location..." />
+        <select id="districtFilter" class="filter-select"><option value="">All districts</option><option value="kathmandu">Kathmandu</option><option value="lalitpur">Lalitpur</option><option value="jhapa">Jhapa</option><option value="rupandehi">Rupandehi</option><option value="surkhet">Surkhet</option></select>
+      </div>
+      <p id="resultsInfo" class="meta"></p>
+      <div id="bedsGrid" class="cards-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer"><p><strong>MediCare</strong> - Capacity and service details should be confirmed with the facility.</p></footer>
+</body>
+</html>

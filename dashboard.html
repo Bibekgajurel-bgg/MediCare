@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>User Dashboard - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="beds.html">Capacity</a></li><li><a href="appointments.html">Book</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+  <header class="page-hero"><div class="container"><div class="section-kicker">User dashboard</div><h1>Your healthcare command center.</h1><p>Profile, saved facilities and clinicians, local visit requests, emergency contacts, and health preferences.</p></div></header>
+  <main class="section"><div class="container" id="dashboardRoot"></div></main>
+  <footer class="footer"><p><strong>MediCare</strong> - Personalized healthcare dashboard.</p></footer>
+</body>
+</html>

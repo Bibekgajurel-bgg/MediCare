@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>About Us - MediCare</title>
+  <meta name="description" content="Learn about MediCare and its mission to make healthcare navigation easier in Nepal." />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <style>
+
+    /* Mission Banner */
+    .mission-banner {
+      background: linear-gradient(90deg, var(--green-mid), #059669);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    .mission-banner blockquote {
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      color: #fff;
+      margin: 0;
+      font-style: italic;
+      letter-spacing: 0.01em;
+    }
+    .mission-banner blockquote::before { content: '\201C'; margin-right: 0.2em; font-size: 1.4em; vertical-align: -0.1em; }
+    .mission-banner blockquote::after  { content: '\201D'; margin-left: 0.2em; font-size: 1.4em; vertical-align: -0.1em; }
+
+    /* Story Section */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .story-text h2 { margin-bottom: 1rem; }
+    .story-text p  { line-height: 1.9; margin-bottom: 1rem; }
+
+    .story-visual {
+      background: var(--surface-2);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .story-stat {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--mint);
+      border-radius: 0.75rem;
+      border-left: 3px solid var(--green-mid);
+    }
+    .story-stat-icon {
+      width: 1.6rem;
+      height: 1.6rem;
+      flex-shrink: 0;
+      color: var(--secondary);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .story-stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.15rem;
+    }
+    .story-stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Values Grid */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .value-card {
+      padding: 2rem 1.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: color-mix(in srgb, var(--green-light), var(--line));
+    }
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .value-icon {
+      width: 1.8rem;
+      height: 1.8rem;
+      margin-bottom: 0.6rem;
+      display: block;
+      color: var(--secondary);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .value-card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--ink); }
+    .value-card p  { font-size: 0.93rem; line-height: 1.7; }
+
+    /* How It Works Timeline */
+    .how-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .how-step {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding-bottom: 2rem;
+      position: relative;
+    }
+    .how-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 1.2rem;
+      top: 2.8rem;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--green-mid), color-mix(in srgb, var(--green-mid) 10%, transparent));
+    }
+    .how-dot {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px var(--mint);
+    }
+    .how-content h3 { margin-bottom: 0.35rem; font-size: 1.05rem; color: var(--ink); }
+    .how-content p  { font-size: 0.92rem; line-height: 1.7; }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green-deep), color-mix(in srgb, var(--green-deep) 60%, var(--surface-2)));
+      border-radius: var(--radius);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      border: 1px solid var(--line);
+      margin: 0 0 2rem;
+    }
+    .cta-section h2 { margin-bottom: 1rem; color: #fff; }
+    .cta-section p { color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 2rem; line-height: 1.8; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Alternate section tint */
+    .section-tinted { background: var(--surface-2); }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.7s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.2s; }
+    .fade-in:nth-child(3) { animation-delay: 0.3s; }
+    .fade-in:nth-child(4) { animation-delay: 0.4s; }
+    .fade-in:nth-child(5) { animation-delay: 0.5s; }
+    .fade-in:nth-child(6) { animation-delay: 0.6s; }
+  </style>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body data-page="about">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hospitals.html">Hospitals</a></li>
+      <li><a href="doctors.html">Doctors</a></li>
+      <li><a href="appointments.html">Book</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker" style="color:#d32f2f">Our Story</div>
+      <h1>Healthcare, made simple for Nepal.</h1>
+      <p>MediCare was born from a simple frustration — finding the right hospital, the right doctor, at the right time should never be hard. We built the platform we wished existed.</p>
+    </div>
+  </header>
+
+  <div class="mission-banner">
+    <div class="container">
+      <blockquote>Connecting every Nepali to the right care, at the right moment.</blockquote>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <div class="section-kicker">Why MediCare exists</div>
+          <h2>Built from a real problem, not a classroom exercise.</h2>
+          <p>
+            In Nepal, navigating the healthcare system can be overwhelming. Facility services and schedules change, and patients need reliable official information before they travel.
+          </p>
+          <p>
+            MediCare is a source-linked starter directory with a small hospital and clinician sample; it is not a complete nationwide directory.
+          </p>
+          <p>
+            MediCare is built around a simple promise: make it easier to find the care you need. That philosophy drives everything we do.
+          </p>
+        </div>
+        <div class="story-visual">
+          <div class="story-stat">
+            <svg class="story-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 21h18M5 21V5h14v16M10 5V3h4v2M9 9h6M9 13h6M9 17h1m4 0h1" />
+            </svg>
+            <div>
+              <div class="story-stat-label">Source-linked hospitals</div>
+              <div class="story-stat-value" data-directory-summary="hospitals">15 in this sample</div>
+            </div>
+          </div>
+          <div class="story-stat">
+            <svg class="story-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10" cy="8" r="3" />
+              <path d="M4 21v-2a6 6 0 0 1 12 0v2M19 8v6m-3-3h6" />
+            </svg>
+            <div>
+              <div class="story-stat-label">Source-linked clinicians</div>
+              <div class="story-stat-value" data-directory-summary="doctors">11 in this sample</div>
+            </div>
+          </div>
+          <div class="story-stat">
+            <svg class="story-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <div>
+              <div class="story-stat-label">Live availability</div>
+              <div class="story-stat-value">Not provided</div>
+            </div>
+          </div>
+          <div class="story-stat">
+            <svg class="story-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <div>
+              <div class="story-stat-label">Hospital provinces covered</div>
+              <div class="story-stat-value" data-directory-summary="provinces">7 provinces represented</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">What drives us</div>
+          <h2>Our core values.</h2>
+        </div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card card fade-in">
+          <svg class="value-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+          </svg>
+          <h3>Accuracy First</h3>
+          <p>We link entries to official sources and avoid publishing current schedules or capacity unless an official source verifies them. Check the original source for updates.</p>
+        </div>
+        <div class="value-card card fade-in">
+          <svg class="value-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" />
+          </svg>
+          <h3>Speed When It Matters</h3>
+          <p>In healthcare, seconds count. MediCare is built to load fast and surface the right information immediately — no forms, no friction, no delay.</p>
+        </div>
+        <div class="value-card card fade-in">
+          <svg class="value-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3 21v-2a6 6 0 0 1 12 0v2m1-12a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 4v1" />
+          </svg>
+          <h3>Accessible to All</h3>
+          <p>Healthcare navigation should not be a privilege. We design for everyone — from urban professionals to first-time smartphone users in rural Nepal.</p>
+        </div>
+        <div class="value-card card fade-in">
+          <svg class="value-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <h3>Privacy by Design</h3>
+          <p>Your health information is deeply personal. We handle all user data with care, transparency, and respect — no unnecessary tracking, ever.</p>
+        </div>
+        <div class="value-card card fade-in">
+          <svg class="value-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 3v18h18M7 14l4-4 3 3 6-7" />
+          </svg>
+          <h3>Built to Grow</h3>
+          <p>We started from Kathmandu the capital of Nepal and aim to grow in whole Nepal. Every new hospital, district, and feature brings us closer to that vision.</p>
+        </div>
+        <div class="value-card card fade-in">
+          <svg class="value-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.99L3 21l1.99-5.5A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3h0a8.5 8.5 0 0 1 8.5 8.5Z" />
+          </svg>
+          <h3>Community Driven</h3>
+          <p>We listen to patients, doctors, and hospital staff. Real feedback shapes real features. MediCare is not built in isolation — it is built with the community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tinted" id="health-library">
+    <div class="container">
+      <div class="section-head health-library-head">
+        <div>
+          <div class="section-kicker">MediCare Health Library</div>
+          <h2>Clear health notes, in Nepali and English.</h2>
+          <p>Browse short, original summaries linked to World Health Organization references. Search in either language.</p>
+        </div>
+        <div class="health-library-controls">
+          <div class="health-language-switch" role="group" aria-label="Health library language">
+            <button class="btn btn-outline active" type="button" data-set-health-language="en" aria-pressed="true">English</button>
+            <button class="btn btn-outline" type="button" data-set-health-language="ne" aria-pressed="false">नेपाली</button>
+          </div>
+          <label class="sr-only" for="healthLibrarySearch">Search health notes in English or Nepali</label>
+          <input class="health-library-search" id="healthLibrarySearch" type="search" placeholder="Search topics in either language..." />
+        </div>
+      </div>
+      <p class="meta" id="healthLibraryStatus" aria-live="polite"></p>
+      <div class="health-library-grid" id="healthLibrary">
+        <article class="card health-guide-card">
+          <span class="badge">Prevention</span>
+          <h3 data-health-language="en">Dengue prevention</h3>
+          <h3 data-health-language="ne" lang="ne" hidden>डेंगुबाट बच्ने उपाय</h3>
+          <p data-health-language="en">Dengue spreads through infected mosquito bites. Reduce standing water around the home, avoid bites, and seek care for severe symptoms.</p>
+          <p data-health-language="ne" lang="ne" hidden>डेंगु सङ्क्रमित लामखुट्टेको टोकाइबाट सर्छ। घर वरिपरि पानी जम्न नदिनुहोस्, लामखुट्टेको टोकाइबाट बच्नुहोस्, र गम्भीर लक्षण भए स्वास्थ्य सेवा लिनुहोस्।</p>
+          <a class="btn btn-outline btn-sm" href="https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue" target="_blank" rel="noopener noreferrer">WHO reference: Dengue</a>
+        </article>
+        <article class="card health-guide-card">
+          <span class="badge">Prevention</span>
+          <h3 data-health-language="en">Know your blood pressure</h3>
+          <h3 data-health-language="ne" lang="ne" hidden>आफ्नो रक्तचाप जाँच्नुहोस्</h3>
+          <p data-health-language="en">High blood pressure often has no noticeable symptoms. A health professional can check it; discuss results and follow-up with them.</p>
+          <p data-health-language="ne" lang="ne" hidden>उच्च रक्तचाप हुँदा प्रायः कुनै स्पष्ट लक्षण नदेखिन सक्छ। स्वास्थ्यकर्मीसँग रक्तचाप जाँच गराउनुहोस् र नतिजा तथा थप जाँचबारे उहाँसँग परामर्श गर्नुहोस्।</p>
+          <a class="btn btn-outline btn-sm" href="https://www.who.int/news-room/fact-sheets/detail/hypertension" target="_blank" rel="noopener noreferrer">WHO reference: Hypertension</a>
+        </article>
+        <article class="card health-guide-card">
+          <span class="badge">When to seek care</span>
+          <h3 data-health-language="en">Tuberculosis and persistent cough</h3>
+          <h3 data-health-language="ne" lang="ne" hidden>क्षयरोग र लामो समयको खोकी</h3>
+          <p data-health-language="en">Tuberculosis can be prevented and cured. A prolonged cough, fever, or unexplained weight loss should be assessed by a health professional.</p>
+          <p data-health-language="ne" lang="ne" hidden>क्षयरोग रोकथाम गर्न र उपचारबाट निको पार्न सकिन्छ। लामो समयसम्म खोकी, ज्वरो, वा कारण नखुलेको तौल घटेमा स्वास्थ्यकर्मीसँग जाँच गराउनुहोस्।</p>
+          <a class="btn btn-outline btn-sm" href="https://www.who.int/news-room/fact-sheets/detail/tuberculosis" target="_blank" rel="noopener noreferrer">WHO reference: Tuberculosis</a>
+        </article>
+      </div>
+      <p class="health-library-disclaimer">
+        <span data-health-language="en">For education only; these notes do not diagnose or replace professional advice. For severe, sudden, or worsening symptoms, call ambulance service on 102.</span>
+        <span data-health-language="ne" lang="ne" hidden>यी जानकारी शैक्षिक प्रयोजनका लागि मात्र हुन्; निदान वा स्वास्थ्यकर्मीको सल्लाहको विकल्प होइनन्। गम्भीर, अचानक, वा बढ्दै गएको समस्या भए एम्बुलेन्स सेवाका लागि १०२ मा फोन गर्नुहोस्।</span>
+      </p>
+      <p class="health-library-empty" id="healthLibraryEmpty" hidden>
+        <span data-health-language="en">No health notes match that search.</span>
+        <span data-health-language="ne" lang="ne" hidden>खोजसँग मिल्ने स्वास्थ्य जानकारी भेटिएन।</span>
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="justify-content:center; text-align:center; flex-direction:column; align-items:center">
+        <div class="section-kicker">Our purpose</div>
+        <h2>From symptom to care — in minutes.</h2>
+      </div>
+      <div class="how-timeline">
+        <div class="how-step">
+          <div class="how-dot">1</div>
+          <div class="how-content">
+            <h3>Discover source-linked hospitals</h3>
+            <p>Search the current source-linked sample by district and listed service. Hospital maps can show your location and straight-line distance on this device; confirm services with the facility before travelling.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-dot">2</div>
+          <div class="how-content">
+            <h3>Find the right specialist</h3>
+            <p>Browse clinicians whose names and departments appear on official hospital or teaching-faculty pages. Schedules, qualifications, and fees are not inferred.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-dot">3</div>
+          <div class="how-content">
+            <h3>Request a visit</h3>
+            <p>Save a visit request in this browser. It is not sent to the hospital and does not reserve a date or time.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-dot">4</div>
+          <div class="how-content">
+            <h3>Emergency guidance when it counts</h3>
+            <p>Call 102 directly and use the first-aid guide. Hospital listings only show emergency service when an official source states it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="cta-section">
+        <div class="section-kicker" style="color:#fff1e8">Ready to get started?</div>
+        <h2>Find the care you need, right now.</h2>
+        <p>Browse source-linked facilities and clinicians, or save a local visit request. Confirm details directly with the hospital.</p>
+        <div class="cta-buttons">
+          <a href="hospitals.html" class="btn btn-primary btn-lg">Find Hospitals</a>
+          <a href="doctors.html" class="btn btn-outline btn-lg">Find Doctors</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <p><strong>MediCare</strong> - Intelligent healthcare navigation for Nepal.</p>
+    <p>For real medical emergencies, call <strong>102</strong> immediately.</p>
+  </footer>
+
+</body>
+</html>

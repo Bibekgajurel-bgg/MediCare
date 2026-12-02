@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Admin Dashboard - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="admin">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="beds.html">Capacity</a></li><li><a href="assistant.html">Symptom Guide</a></li><li><a href="appointments.html">Book</a></li><li><a href="emergency.html" class="nav-emergency">Emergency</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+  <header class="page-hero"><div class="container"><div class="section-kicker">Admin dashboard</div><h1>Manage directory and local requests.</h1><p>Hospital and doctor directory changes are saved in the local SQLite database and appear for visitors using this app. Admin access is verified by the server.</p></div></header>
+  <main class="section">
+    <div class="container">
+      <div id="adminStats" class="stat-grid"></div>
+      <section class="section" id="directory-management">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Admin-only controls</div>
+            <h2>Add and manage directory listings.</h2>
+            <p>Changes are saved to the shared database and appear in the public hospital and doctor directories.</p>
+          </div>
+        </div>
+        <div class="admin-directory-grid">
+          <section class="card dashboard-card">
+            <h3>Hospitals</h3>
+            <form id="adminHospitalForm" class="admin-directory-form">
+              <input id="adminHospitalId" type="hidden" />
+              <div class="admin-form-grid">
+                <div class="form-field"><label for="adminHospitalName">Hospital name *</label><input id="adminHospitalName" maxlength="120" required /></div>
+                <div class="form-field"><label for="adminHospitalType">Hospital type *</label><input id="adminHospitalType" maxlength="80" required /></div>
+                <div class="form-field"><label for="adminHospitalLocation">Address / location *</label><input id="adminHospitalLocation" maxlength="180" required /></div>
+                <div class="form-field">
+                  <label for="adminHospitalProvince">Province *</label>
+                  <select id="adminHospitalProvince" required><option value="">Select province</option></select>
+                </div>
+                <div class="form-field"><label for="adminHospitalDistrict">District *</label><select id="adminHospitalDistrict" required disabled><option value="">Select a province first</option></select></div>
+                <div class="form-field"><label for="adminHospitalPhone">Phone (optional)</label><input id="adminHospitalPhone" type="tel" maxlength="40" /></div>
+                <div class="form-field"><label for="adminHospitalServices">Services (comma-separated)</label><input id="adminHospitalServices" maxlength="240" placeholder="Emergency, Cardiology" /></div>
+                <div class="form-field"><label for="adminHospitalSource">Source name *</label><input id="adminHospitalSource" maxlength="120" required /></div>
+                <div class="form-field"><label for="adminHospitalSourceUrl">Source URL *</label><input id="adminHospitalSourceUrl" type="url" maxlength="500" required placeholder="https://..." /></div>
+                <div class="form-field"><label for="adminHospitalLatitude">Latitude *</label><input id="adminHospitalLatitude" type="number" min="-90" max="90" step="any" required /></div>
+                <div class="form-field"><label for="adminHospitalLongitude">Longitude *</label><input id="adminHospitalLongitude" type="number" min="-180" max="180" step="any" required /></div>
+                <div class="form-field">
+                  <label for="adminHospitalEmergency">24/7 emergency officially listed? *</label>
+                  <select id="adminHospitalEmergency" required><option value="false">No / not verified</option><option value="true">Yes</option></select>
+                </div>
+                <div class="form-field admin-form-wide"><label for="adminHospitalDescription">Description (optional)</label><textarea id="adminHospitalDescription" rows="3" maxlength="500"></textarea></div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn btn-primary" type="submit">Save hospital</button>
+                <button class="btn btn-outline" id="adminHospitalCancel" type="button" hidden>Cancel edit</button>
+              </div>
+              <p class="meta" id="adminHospitalStatus" role="status" aria-live="polite"></p>
+            </form>
+            <h4>Current hospitals</h4>
+            <div id="adminHospitalList" class="admin-record-list"></div>
+          </section>
+          <section class="card dashboard-card">
+            <h3>Doctors</h3>
+            <form id="adminDoctorForm" class="admin-directory-form">
+              <input id="adminDoctorId" type="hidden" />
+              <div class="admin-form-grid">
+                <div class="form-field"><label for="adminDoctorName">Doctor name *</label><input id="adminDoctorName" maxlength="120" required /></div>
+                <div class="form-field"><label for="adminDoctorSpecialty">Specialty *</label><input id="adminDoctorSpecialty" maxlength="100" required /></div>
+                <div class="form-field"><label for="adminDoctorDesignation">Designation *</label><input id="adminDoctorDesignation" maxlength="140" required /></div>
+                <div class="form-field"><label for="adminDoctorHospital">Hospital *</label><select id="adminDoctorHospital" required></select></div>
+                <div class="form-field"><label for="adminDoctorSource">Source name *</label><input id="adminDoctorSource" maxlength="120" required /></div>
+                <div class="form-field"><label for="adminDoctorSourceUrl">Source URL *</label><input id="adminDoctorSourceUrl" type="url" maxlength="500" required placeholder="https://..." /></div>
+              </div>
+              <div class="inline-actions">
+                <button class="btn btn-primary" type="submit">Save doctor</button>
+                <button class="btn btn-outline" id="adminDoctorCancel" type="button" hidden>Cancel edit</button>
+              </div>
+              <p class="meta" id="adminDoctorStatus" role="status" aria-live="polite"></p>
+            </form>
+            <h4>Current doctors</h4>
+            <div id="adminDoctorList" class="admin-record-list"></div>
+          </section>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-head"><div><div class="section-kicker">Directory integrity</div><h2>Capacity reporting</h2></div></div>
+        <div id="adminBeds" class="cards-grid"></div>
+      </section>
+      <section>
+        <div class="section-head"><div><div class="section-kicker">Prototype scope</div><h2>What this dashboard can and cannot report.</h2></div></div>
+        <div class="cards-grid">
+          <article class="card dashboard-card"><h3>Source verification</h3><p>Add a source name and URL for every listing, and verify contact details and services before publishing.</p></article>
+          <article class="card dashboard-card"><h3>No live operations feed</h3><p>Capacity, wait times, ratings, and schedules are not available from a verified live feed.</p></article>
+          <article class="card dashboard-card"><h3>Appointment requests</h3><p>Requests are stored only in this browser and are not sent to hospitals.</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><p><strong>MediCare</strong> - Admin operations prototype.</p></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Hospitals - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="js/data.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="hospitals">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="appointments.html">Book</a></li><li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker">Nearby hospital system</div>
+      <h1>Explore source-linked hospitals.</h1>
+      <p>Browse listed services and official facility information. Ratings and live capacity are not shown.</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="filter-bar glass-panel">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search name, location, or specialty..." />
+        <select id="provinceFilter" class="filter-select">
+          <option value="">All provinces</option>
+        </select>
+        <select id="districtFilter" class="filter-select">
+          <option value="">All districts</option>
+        </select>
+        <select id="specialtyFilter" class="filter-select">
+          <option value="">All specialties or listed services</option><option>Cardiology</option><option>Neurology</option><option>Ophthalmology</option><option>Orthopedics</option><option>Pulmonology</option><option>ENT</option><option>Pediatrics</option><option>General Medicine</option><option>Hepatology</option><option>Emergency</option><option>OPD</option><option>IPD</option><option>Pharmacy</option><option>Laboratory</option><option>Dialysis</option><option>Physiotherapy</option>
+        </select>
+        <select id="emergencyFilter" class="filter-select">
+          <option value="">Any emergency status</option><option value="true">Officially listed 24/7 emergency</option>
+        </select>
+      </div>
+      <p class="location-privacy-note">Choose “Map from my location” to show the hospital map. Allow browser location access to add your position and straight-line distance; this requires HTTPS or localhost. If location is unavailable, the hospital map remains visible. Map tiles use OpenStreetMap contributors, and tile requests reveal the displayed area to that provider; MediCare does not receive your coordinates.</p>
+      <p class="meta">For a broader live directory, <a href="https://www.drhealthnepal.com/hospitals" target="_blank" rel="noreferrer">browse Dr Health Nepal’s hospital listings</a>.</p>
+      <p id="resultsInfo" class="meta"></p>
+      <div id="comparisonPanel"></div>
+      <div id="hospitalsGrid" class="cards-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer"><p><strong>MediCare</strong> - Hospital discovery, distance sorting, and comparison.</p></footer>
+</body>
+</html>

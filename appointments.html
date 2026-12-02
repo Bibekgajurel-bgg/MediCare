@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Book Appointment - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="appointments">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="appointments.html">Book</a></li><li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+  <header class="page-hero"><div class="container"><div class="section-kicker">Appointment request</div><h1>Send a request to plan a visit.</h1><p>This prototype does not reserve appointments. Contact the hospital directly to confirm schedules, fees, and availability.</p></div></header>
+  <main class="section">
+    <div class="container">
+      <div class="cards-grid">
+        <form id="bookingForm" class="card dashboard-card">
+          <div class="form-field"><label>1. Hospital</label><select id="bookingHospital"></select></div>
+          <div class="form-field"><label>2. Department</label><select id="bookingDepartment"></select></div>
+          <div class="form-field"><label>3. Doctor</label><select id="bookingDoctor"></select></div>
+          <div class="form-field"><label for="bookingDate">Preferred visit date</label><input id="bookingDate" type="date" required /></div>
+          <button class="btn btn-primary" type="submit">Save request</button>
+        </form>
+        <div>
+          <div class="card dashboard-card">
+            <div class="section-kicker">Booking flow</div>
+            <h2>Request only - not a confirmed appointment.</h2>
+            <p>Your request is stored in this browser only. MediCare does not contact the facility or reserve a time.</p>
+          </div>
+          <div id="bookingConfirmation" style="margin-top:1rem"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><p><strong>MediCare</strong> - Visit requests are local and must be confirmed with the facility.</p></footer>
+</body>
+</html>

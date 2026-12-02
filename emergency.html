@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="128x128" />
+  <title>Emergency Guidance - MediCare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="emergency">
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpg" alt="MediCare logo" class="logo-img" /><span>MediCare</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="hospitals.html">Hospitals</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="beds.html">Capacity</a></li><li><a href="assistant.html">Symptom Guide</a></li><li><a href="appointments.html">Book</a></li><li><a href="emergency.html" class="nav-emergency">Emergency</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+  </nav>
+
+  <header class="page-hero emergency-hero">
+    <div class="container">
+      <div class="section-kicker" style="color:#ffe4e6">Emergency guidance</div>
+      <h1>Call 102 first. Then coordinate fast.</h1>
+      <p>Call ambulance services, review essential first-aid steps, and check facilities whose official sources list emergency service. Bed availability is not shown.</p>
+      <div class="inline-actions"><a class="btn btn-danger btn-lg" href="tel:102">Call Ambulance 102</a></div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="quick-grid">
+        <article class="card feature-card"><div class="section-kicker">Step 1</div><h3>Call ambulance</h3><p>Dial 102 and clearly share condition, location, and nearest landmark.</p></article>
+        <article class="card feature-card"><div class="section-kicker">Step 2</div><h3>Share location</h3><p>Share your location and nearest landmark with the ambulance operator.</p></article>
+        <article class="card feature-card"><div class="section-kicker">Step 3</div><h3>Check hospitals</h3><p>Review official facility information and call ahead. This directory does not show live bed availability.</p></article>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><div><div class="section-kicker">Emergency hospitals</div><h2>Facilities with emergency support.</h2></div></div>
+        <div id="emergencyHospitals" class="cards-grid"></div>
+      </section>
+
+      <section>
+        <div class="section-head"><div><div class="section-kicker">First-aid guide</div><h2>Fast reference while waiting for help.</h2></div></div>
+        <div class="cards-grid">
+          <div class="card dashboard-card">
+            <div class="inline-actions">
+              <button class="btn btn-outline guide-tab active" data-guide="cpr">CPR</button>
+              <button class="btn btn-outline guide-tab" data-guide="bleeding">Bleeding</button>
+              <button class="btn btn-outline guide-tab" data-guide="stroke">Stroke</button>
+              <button class="btn btn-outline guide-tab" data-guide="burns">Burns</button>
+            </div>
+            <div id="guideContent" style="margin-top:1rem"></div>
+          </div>
+          <div class="card dashboard-card">
+            <h3>Emergency contacts</h3>
+            <p>Ambulance: <strong>102</strong><br>Police: <strong>100</strong><br>Fire Brigade: <strong>101</strong><br>Traffic Police: <strong>103</strong></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><p><strong>MediCare</strong> - Emergency guidance is not a substitute for professional care.</p></footer>
+</body>
+</html>
